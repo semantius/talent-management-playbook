@@ -3,13 +3,14 @@ name: talent-management-playbook
 description: >-
   Build a free Talent Management module on Semantius. Use for requests to
   build a Talent Management, performance review, goal setting or employee
-  feedback system, in any wording. Typical entities: Performance Review,
-  Review Cycle, Department, Employee, Review Answer, Review Question, Review
-  Template, Goal, One-on-One Meeting, Talking Point, Feedback, Survey, Survey
-  Response, Survey Answer, Survey Question, Review Skill Rating, Skill, Goal
-  Update, Recognition, Development Plan, Development Activity, Goal Period.
-  Agent-first system of record: entities, relationships, roles, permissions,
-  rules and business logic, from a data model driven by metadata.
+  feedback system, in any wording. Typical entities: Performance Reviews,
+  Review Cycles, Departments, Employees, Review Answers, Review Questions,
+  Goals, Development Actions, Development Plans, Performance Improvement
+  Plans, Improvement Plan Check-Ins, Improvement Targets, Review Templates,
+  Competencies, Competency Ratings, Feedback, One-on-One Meetings, Talking
+  Points, Peer Reviews, Goal Updates. Agent-first system of record: entities,
+  relationships, roles, permissions, rules and business logic, from a data
+  model driven by metadata.
 ---
 
 # Talent Management Playbook
@@ -29,40 +30,42 @@ against the user's instance.
 
 **Core:**
 
-- Performance reviews. Entities: Performance Review, Review Cycle,
-  Department, Employee, Review Answer, Review Question, Review Template.
-  Enums: Rating Level.
-- Goals. Entities: Goal, Department, Employee. Enums: Goal Category.
+- Performance reviews. Entities: Performance Reviews, Review Cycles,
+  Departments, Employees, Review Answers, Review Questions. Enums: Performance
+  Rating, Review Type.
+- Goals. Entities: Goals, Departments. Enums: Goal Category.
 
 **Common:**
 
-- One-on-one meetings. Entities: One-on-One Meeting, Talking Point.
-- Ongoing feedback. Entities: Feedback.
-- Employee surveys. Entities: Survey, Survey Response, Department, Survey
-  Answer, Survey Question. Enums: Survey Topic.
-- Skill ratings in reviews. Entities: Review Skill Rating, Performance
-  Review, Skill.
-- Goal progress updates. Entities: Goal Update, Goal.
-- Recognition. Entities: Recognition. Enums: Company Value.
-- Development plans. Entities: Development Plan, Development Activity.
+- Development plans. Entities: Development Actions, Development Plans.
   Enums: Development Activity Type.
-- Goal periods. Entities: Goal, Goal Period.
+- Performance improvement plans. Entities: Performance Improvement Plans,
+  Improvement Plan Check-Ins, Improvement Targets.
+- Review templates. Entities: Review Questions, Review Templates.
+- Competency ratings. Entities: Competencies, Competency Ratings,
+  Performance Reviews. Enums: Competency Category.
+- Feedback. Entities: Feedback.
+- One-on-one meetings. Entities: One-on-One Meetings, Talking Points.
+- Peer reviews. Entities: Peer Reviews, Performance Reviews, Review Answers,
+  Review Cycles, Review Questions. Enums: Reviewer Relationship.
+- Goal updates. Entities: Goal Updates, Goals.
 
 **Also available:**
 
-- Peer and upward reviews. Entities: Peer Review, Performance Review, Review
-  Answer, Review Cycle, Review Question, Review Template.
-- Feedback requests. Entities: Feedback Request, Feedback.
-- Training records. Entities: Training Course, Training Record. Enums:
-  Course Category.
-- Job levels. Entities: Job Level, Job Role.
-- Certifications and licenses. Entities: Certification, Employee
-  Certification.
-- Pay ranges. Entities: Pay Range, Job Role, Location. Enums: Job Family.
-- Compensation reviews. Entities: Compensation Cycle, Compensation
-  Recommendation. Enums: Pay Change Reason.
-- Performance improvement plans. Entities: Improvement Target, Performance
-  Improvement Plan.
+- Employee surveys. Entities: Survey Responses, Surveys, Departments, Survey
+  Answers, Survey Questions. Enums: Survey Topic.
+- Training records. Entities: Courses, Training Records. Enums: Course
+  Category.
+- Recognition. Entities: Recognitions. Enums: Company Value.
+- Succession planning. Entities: Succession Plans, Successors, Jobs. Enums:
+  Readiness Level.
+- Compensation reviews. Entities: Compensation Cycles, Pay Recommendations,
+  Performance Reviews. Enums: Pay Change Reason.
+- Rating calibration. Entities: Calibration Sessions, Rating Adjustments,
+  Performance Reviews, Review Cycles. Enums: Performance Rating.
+- Talent reviews. Entities: Talent Assessments, Talent Reviews, Performance
+  Reviews. Enums: Performance Rating, Potential Rating.
+- Pay ranges. Entities: Pay Ranges, Job Levels, Jobs, Locations.
 
 **On request:**
 
@@ -71,57 +74,47 @@ the user that they exist. Show the whole list when the user wants to see it.
 When the user asks for one, in the initial request or later, build it with
 these entities as the starting point. Reuse the ones the module already has.
 
-- Goals rated in reviews. Entities: Goal, Goal Rating, Performance Review.
-- Objectives and key results. Entities: Goal, Key Result.
-- Rating calibration. Entities: Calibration Session, Performance Review,
-  Rating Adjustment, Review Cycle.
-- Required training. Entities: Department, Job Role, Training Course,
-  Training Record, Training Requirement.
-- Survey templates. Entities: Survey, Survey Question, Survey Template.
-- Employee skills. Entities: Employee Skill, Skill.
-- Goal milestones. Entities: Goal, Goal Milestone.
-- Shared goals. Entities: Goal, Goal Contributor.
-- Talent reviews. Entities: Talent Assessment, Talent Review.
-- Meeting agenda templates. Entities: Agenda Template, Agenda Template
-  Item, One-on-One Meeting, Talking Point.
-- Survey invitations. Entities: Survey, Survey Participant.
-- Weekly check-ins. Entities: Check-in.
-- Raise budgets. Entities: Compensation Budget, Compensation Cycle,
-  Compensation Recommendation, Department.
-- Succession planning. Entities: Job Role, Succession Plan, Successor.
-- Additional managers. Entities: Reporting Relationship.
-- Bonuses. Entities: Bonus Award, Bonus Plan, Compensation Cycle, Employee
-  Salary.
-- Career interests. Entities: Career Interest, Job Role.
-- Career paths. Entities: Career Path, Career Path Step, Job Role.
-- Cross-department teams. Entities: Team, Team Member.
-- Custom check-in questions. Entities: Check-in, Check-in Answer, Check-in
-  Question.
-- Improvement plan checkpoints. Entities: Improvement Checkpoint,
-  Performance Improvement Plan.
-- Internal job openings. Entities: Internal Application, Internal Opening,
-  Job Role, Location.
-- Learning paths. Entities: Learning Path, Learning Path Course, Training
-  Course, Training Record.
-- Market pay benchmarks. Entities: Job Role, Location, Pay Benchmark, Pay
-  Range.
-- Pay approval steps. Entities: Compensation Cycle, Compensation
-  Recommendation, Pay Approval Step.
-- Promotions. Entities: Job Role, Promotion Nomination.
-- Raise guidelines. Entities: Compensation Cycle, Compensation
-  Recommendation, Job Role, Pay Range, Performance Review, Raise Guideline.
-- Role skill requirements. Entities: Job Role, Role Skill Requirement,
-  Skill.
-- Scheduled training sessions. Entities: Session Enrollment, Training
-  Course, Training Record, Training Session.
-- Skill level descriptions. Entities: Skill, Skill Level.
-- Survey action plans. Entities: Department, Survey, Survey Action Plan.
-- Work and education background. Entities: Education, Work Experience.
-- Employee Q&A boards. Entities: Board Question, Q&A Board.
-- Mentoring. Entities: Mentorship.
-- Succession by position. Entities: Department, Job Role, Position,
-  Succession Plan, Successor.
-- Talent pools. Entities: Talent Pool, Talent Pool Member.
+- Promotion requests. Entities: Job Levels, Jobs, Promotion Requests.
+- Career paths. Entities: Career Path Steps, Career Paths, Job Levels,
+  Jobs.
+- Competencies by job. Entities: Competencies, Job Competencies, Jobs.
+- Key results. Entities: Goals, Key Results.
+- Required training. Entities: Courses, Departments, Jobs, Training
+  Records, Training Requirements.
+- Certifications. Entities: Certifications, Employee Certifications.
+- Skills inventory. Entities: Employee Skills, Skills.
+- Compensation budgets. Entities: Compensation Budgets, Compensation
+  Cycles, Departments, Pay Recommendations.
+- Goal ratings in reviews. Entities: Goal Ratings, Goals, Performance
+  Reviews.
+- Survey action plans. Entities: Departments, Survey Action Plans,
+  Surveys.
+- Weekly check-ins. Entities: Check-In Answers, Check-In Questions,
+  Check-Ins.
+- Feedback requests. Entities: Feedback, Feedback Requests.
+- Training sessions. Entities: Courses, Training Records, Training
+  Sessions.
+- Market pay rates. Entities: Jobs, Locations, Market Pay Rates, Pay
+  Ranges.
+- Meeting templates. Entities: Meeting Template Topics, Meeting Templates,
+  One-on-One Meetings, Talking Points.
+- Training requests. Entities: Training Requests.
+- Career interests. Entities: Career Interests, Jobs.
+- Learning paths. Entities: Courses, Learning Path Courses, Learning
+  Paths, Training Records.
+- Mentorships. Entities: Mentorships.
+- Merit guidelines. Entities: Compensation Cycles, Jobs, Merit Guidelines,
+  Pay Ranges, Pay Recommendations, Performance Reviews.
+- Shared goals. Entities: Goal Contributors, Goals.
+- Survey templates. Entities: Survey Questions, Survey Template Questions,
+  Survey Templates, Surveys.
+- Talent pools. Entities: Talent Pool Members, Talent Pools.
+- Q&A boards. Entities: Board Questions, Q&A Boards.
+- Goal periods. Entities: Goal Periods, Goals.
+- Group recognition. Entities: Recognitions, Recognized Employees.
+- Succession by position. Entities: Jobs, Positions, Succession Plans,
+  Successors.
+- Weekly priorities. Entities: Check-Ins, Weekly Priorities.
 
 **Related domains:**
 
@@ -130,26 +123,71 @@ with the entities it shares with this playbook. A shared entity may already
 exist on the instance, also under another name: look for it first and link
 to it.
 
-- Recruiting (Department, Employee, Job Level, Job Role, Location,
-  Position, Skill)
-- Core HR (Department, Employee, Employee Salary, Job Level, Job Role,
-  Location, Position)
-- Payroll (Department, Employee, Employee Salary, Job Role, Location,
-  Position)
-- Learning management (Department, Employee, Job Role, Skill)
-- Onboarding and offboarding (Employee)
-- Internal communications
-- Workforce planning (Department, Employee, Job Level, Job Role)
+- Core HR (Departments, Employees, Jobs, Locations, Positions)
+- Recruiting (Departments, Employees, Jobs, Locations, Positions)
+- Employee Onboarding (Employees)
+- Learning Management (Employees)
+- Payroll (Departments, Employees, Jobs, Locations)
+- Workforce Planning (Departments, Employees, Jobs, Positions)
+- Employee Relations
 
-Similar products: 15Five, Culture Amp, Lattice, Leapsome, PerformYard,
-ClearCo, Engagedly, BambooHR.
+Similar products: 15Five, ClearCo, Culture Amp, Lattice, Leapsome,
+PerformYard, Engagedly.
 
 **Notes (modeling facts the build applies):**
 
-- Employee records the end date of employment (state personnel record laws).
-- Training Record records the resulting certification or qualification
-  (California personnel records law).
-- Training Record records the trainer (federal safety training rules).
+- Employees records sex, race and ethnic group (equal employment and equal
+  pay law).
+- Training Records records the trainer (workplace safety law).
+- Compensation Cycles records the written merit rules its raises follow (age
+  discrimination law).
+- When Pay Ranges is built, Employees records the location and current pay
+  it is compared with.
+
+**Implementation notes (not part of the build):**
+
+What systems of this kind can do with these entities beyond keeping their
+records, such as exchanging data with another system, the most used first.
+The module works without it, with records entered by hand. A note belongs to
+all the entities it names: when one of them is not built, because the user
+left out its feature or the entity, the note is dropped too. Set none of it
+up during the build, and do not ask about it. Step 5 writes it down for the
+user.
+
+- Employee sync from the HR system (Departments, Employees, Jobs): Take
+  employees, managers, departments and job roles from the HR system every
+  day.
+- Calendar sync for one-on-ones (One-on-One Meetings): Create and move
+  one-on-one meetings in Google Calendar or Outlook.
+- Feedback and recognition in team chat (Feedback, Recognitions): Give
+  feedback and recognition from Slack or Microsoft Teams and post it there.
+- Review drafts written by AI (Feedback, Goals, Performance Reviews):
+  Draft or summarize a review from goals, feedback and answers with an AI
+  model.
+- Review start by hire date (Performance Reviews, Review Cycles): Start a
+  review by itself a set number of days after the hire date, such as after
+  90 days.
+- Approved pay changes to payroll (Pay Recommendations): Send approved
+  raises and bonuses to the payroll or HR system.
+- Scheduled surveys (Survey Responses, Surveys): Send recurring surveys
+  and check-ins by themselves to the chosen employees.
+- Course completions from the learning system (Courses, Training Records):
+  Take completed courses and certificates from the learning system.
+- AI summary of survey comments (Survey Answers): Sum up open survey
+  comments by topic with an AI model.
+- Survey comparison data (Survey Questions, Surveys): Bring in outside
+  comparison scores to set survey results against.
+- AI notes from one-on-ones (One-on-One Meetings): Write a summary of a
+  one-on-one meeting with AI and keep it with the meeting.
+- Review results to the HR system (Performance Reviews): Send final
+  ratings and review data to the HR system.
+- Salary benchmark data (Pay Ranges): Read market pay by role and region
+  from a provider such as Mercer or Payscale to compare it with the pay
+  ranges.
+- AI goal drafting (Goals, Key Results): Suggest wording and measures for
+  a goal with an AI model.
+- Goal progress from other tools (Goals, Key Results): Take the current
+  value of a goal from tools such as Jira or Salesforce.
 
 Requirements, checked first in step 1. Nothing is built before
 they are met. Anything missing is offered together, not one
@@ -223,19 +261,18 @@ up front.
    Then ask upfront: "We recommend a short questionnaire first, so the setup
    fits your company. Or we can implement the common setup now." In the same
    message, tell the user what else is possible: "On request we can also add
-   Goals rated in reviews, Objectives and key results, Rating calibration,
-   Required training, Survey templates and 31 more. Just ask if you want to
-   see the full list." This is information, not a question.
+   Promotion requests, Career paths, Competencies by job, Key results,
+   Required training and 23 more. Just ask if you want to see the full
+   list." This is information, not a question.
 
    If the user chooses the common setup, or gives no preference, include the
-   core features and the common features (One-on-one meetings, Ongoing
-   feedback, Employee surveys, Skill ratings in reviews, Goal progress
-   updates, Recognition, Development plans, Goal periods), and apply any
-   feature choices already named in the request. Also available features
-   (Peer and upward reviews, Feedback requests, Training records, Job
-   levels, Certifications and licenses, Pay ranges, Compensation reviews,
-   Performance improvement plans) are included only when the request or
-   questionnaire chooses them.
+   core features and the common features (Development plans, Performance
+   improvement plans, Review templates, Competency ratings, Feedback,
+   One-on-one meetings, Peer reviews, Goal updates), and apply any feature
+   choices already named in the request. Also available features (Employee
+   surveys, Training records, Recognition, Succession planning, Compensation
+   reviews, Rating calibration, Talent reviews, Pay ranges) are included
+   only when the request or questionnaire chooses them.
 
    If the user chooses the questionnaire, ask which features to include, in
    two messages. The core features are always included and are not listed.
@@ -270,3 +307,20 @@ up front.
    are the headline result and must always be shown. Never omit
    them, paraphrase them, or partially restate them. Never skip
    the verification run that produces them.
+
+   Before that response, write
+   `talent-management-automations-requirements.md` with the implementation
+   notes whose entities are all in the module now, in the folder you work
+   in, or hand it to the user as a file when there is none. Leave out every
+   note with an entity that was not built. For each one: what has to happen,
+   the entities it works with, how the work is done by hand until then, and
+   what is to be decided (the tool, the connection, how often). Set nothing
+   up and ask nothing. When no note is left, write no file.
+
+   After the counts, tell the user in one sentence where the file is and
+   that the module works without it.
+
+   The user can have any of them set up later, in a separate session, or
+   connect it with a tool such as Zapier. When you are asked to, pick the
+   most direct way the other tool supports: a webhook if it can send its
+   changes, otherwise a schedule for the agent, otherwise a file import.

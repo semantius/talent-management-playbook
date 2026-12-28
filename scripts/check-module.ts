@@ -20,7 +20,7 @@ import { spawnSync } from "node:child_process";
 
 const MODULE_NAME = "Talent Management";
 const MODULE_SLUG = "talent-management";
-const KEY_ENTITIES: string[] = ["Performance Review","Review Cycle","Department","Employee","Review Answer","Review Question","Review Template","Goal","One-on-One Meeting","Talking Point","Feedback","Survey","Survey Response","Survey Answer","Survey Question","Review Skill Rating","Skill","Goal Update","Recognition","Development Plan","Development Activity","Goal Period","Peer Review","Feedback Request","Training Course","Training Record","Job Level","Job Role","Certification","Employee Certification","Pay Range","Location","Compensation Cycle","Compensation Recommendation","Improvement Target","Performance Improvement Plan"];
+const KEY_ENTITIES: string[] = ["Performance Reviews","Review Cycles","Departments","Employees","Review Answers","Review Questions","Goals","Development Actions","Development Plans","Performance Improvement Plans","Improvement Plan Check-Ins","Improvement Targets","Review Templates","Competencies","Competency Ratings","Feedback","One-on-One Meetings","Talking Points","Peer Reviews","Goal Updates","Survey Responses","Surveys","Survey Answers","Survey Questions","Courses","Training Records","Recognitions","Succession Plans","Successors","Jobs","Compensation Cycles","Pay Recommendations","Calibration Sessions","Rating Adjustments","Talent Assessments","Talent Reviews","Pay Ranges","Job Levels","Locations"];
 
 type Module = { id: number; module_name: string; module_slug: string };
 type Entity = {

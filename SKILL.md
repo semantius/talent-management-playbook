@@ -1,16 +1,15 @@
 ---
 name: talent-management-playbook
 description: >-
-  Build a free Talent Management module on Semantius. Use for requests to
-  build a Talent Management, performance review, goal setting or employee
-  feedback system, in any wording. Typical entities: Performance Reviews,
-  Review Cycles, Departments, Employees, Review Answers, Review Questions,
-  Goals, Development Actions, Development Plans, Performance Improvement
-  Plans, Improvement Plan Check-Ins, Improvement Targets, Review Templates,
-  Competencies, Competency Ratings, Feedback, One-on-One Meetings, Talking
-  Points, Peer Reviews, Goal Updates. Agent-first system of record: entities,
-  relationships, roles, permissions, rules and business logic, from a data
-  model driven by metadata.
+  Build a free Talent Management module on Semantius. Also use for requests to
+  build performance review, goal setting or employee feedback systems, in any
+  wording. Typical entities: Performance Reviews, Review Cycles, Departments,
+  Employees, Review Answers, Review Questions, Goals, Development Actions,
+  Development Plans, Performance Improvement Plans, Improvement Plan
+  Check-Ins, Improvement Targets, Review Templates, Competencies, Competency
+  Ratings, Feedback, One-on-One Meetings, Talking Points, Peer Reviews, Goal
+  Updates. Agent-first system of record: entities, relationships, roles,
+  permissions, rules and business logic, from a data model driven by metadata.
 ---
 
 # Talent Management Playbook
@@ -30,42 +29,66 @@ against the user's instance.
 
 **Core:**
 
-- Performance reviews. Entities: Performance Reviews, Review Cycles,
-  Departments, Employees, Review Answers, Review Questions. Enums: Performance
-  Rating, Review Type.
-- Goals. Entities: Goals, Departments. Enums: Goal Category.
+- Performance reviews. Run review cycles in which employees and managers
+  answer questions and the manager gives a rating. Entities: Performance
+  Reviews, Review Cycles, Departments, Employees, Review Answers, Review
+  Questions. Enums: Performance Rating, Review Type.
+- Goals. Set goals for employees, departments and the company, link them to
+  each other and record how far they are. Entities: Goals, Departments. Enums:
+  Goal Category.
 
 **Common:**
 
-- Development plans. Entities: Development Actions, Development Plans.
+- Development plans. Agree on development goals and activities with an
+  employee and follow them. Entities: Development Actions, Development Plans.
   Enums: Development Activity Type.
-- Performance improvement plans. Entities: Performance Improvement Plans,
-  Improvement Plan Check-Ins, Improvement Targets.
-- Review templates. Entities: Review Questions, Review Templates.
-- Competency ratings. Entities: Competencies, Competency Ratings,
-  Performance Reviews. Enums: Competency Category.
-- Feedback. Entities: Feedback.
-- One-on-one meetings. Entities: One-on-One Meetings, Talking Points.
-- Peer reviews. Entities: Peer Reviews, Performance Reviews, Review Answers,
+- Performance improvement plans. Agree a written plan with expectations and
+  dates for an employee who does not meet them, and record each check and the
+  outcome. Entities: Performance Improvement Plans, Improvement Plan
+  Check-Ins, Improvement Targets.
+- Review templates. Build a set of review questions once and use it for
+  whole groups of employees or kinds of review. Entities: Review Questions,
+  Review Templates.
+- Competency ratings. Describe the competencies the organization expects and
+  rate each employee on them in the review. Entities: Competencies, Competency
+  Ratings, Performance Reviews. Enums: Competency Category.
+- Feedback. Give an employee written feedback at any time, outside the
+  review, and choose who can see it. Entities: Feedback.
+- One-on-one meetings. Prepare and record regular meetings between a manager
+  and an employee with shared talking points. Entities: One-on-One Meetings,
+  Talking Points.
+- Peer reviews. Choose and approve peers and others who also review an
+  employee. Entities: Peer Reviews, Performance Reviews, Review Answers,
   Review Cycles, Review Questions. Enums: Reviewer Relationship.
-- Goal updates. Entities: Goal Updates, Goals.
+- Goal updates. State the status and progress of a goal for a date and say
+  what is in the way. Entities: Goal Updates, Goals.
 
 **Also available:**
 
-- Employee surveys. Entities: Survey Responses, Surveys, Departments, Survey
-  Answers, Survey Questions. Enums: Survey Topic.
-- Training records. Entities: Courses, Training Records. Enums: Course
-  Category.
-- Recognition. Entities: Recognitions. Enums: Company Value.
-- Succession planning. Entities: Succession Plans, Successors, Jobs. Enums:
-  Readiness Level.
-- Compensation reviews. Entities: Compensation Cycles, Pay Recommendations,
-  Performance Reviews. Enums: Pay Change Reason.
-- Rating calibration. Entities: Calibration Sessions, Rating Adjustments,
-  Performance Reviews, Review Cycles. Enums: Performance Rating.
-- Talent reviews. Entities: Talent Assessments, Talent Reviews, Performance
-  Reviews. Enums: Performance Rating, Potential Rating.
-- Pay ranges. Entities: Pay Ranges, Job Levels, Jobs, Locations.
+- Employee surveys. Ask employees about their work, on a fixed date or
+  regularly, and keep the answers. Entities: Survey Responses, Surveys,
+  Departments, Survey Answers, Survey Questions. Enums: Survey Topic.
+- Training records. Keep the list of courses and record which employee has
+  to take or has completed which one, when, and with what result. Entities:
+  Courses, Training Records. Enums: Course Category.
+- Recognition. Praise a colleague in the open and link it to a company
+  value. Entities: Recognitions. Enums: Company Value.
+- Succession planning. Name the key jobs, the people who could take them
+  over and how ready they are. Entities: Succession Plans, Successors, Jobs.
+  Enums: Readiness Level.
+- Compensation reviews. Propose and approve raises and bonuses for all
+  employees in one yearly cycle. Entities: Compensation Cycles, Pay
+  Recommendations, Performance Reviews. Enums: Pay Change Reason.
+- Rating calibration. Compare ratings across managers in a meeting and
+  record each change with its reason. Entities: Calibration Sessions, Rating
+  Adjustments, Performance Reviews, Review Cycles. Enums: Performance Rating.
+- Talent reviews. Rate employees on performance, potential and the risk of
+  losing them, and discuss them in a leadership meeting. Entities: Talent
+  Assessments, Talent Reviews, Performance Reviews. Enums: Performance Rating,
+  Potential Rating.
+- Pay ranges. Keep the lowest, middle and highest pay for each job, level
+  and location, and compare employees with it. Entities: Pay Ranges, Job
+  Levels, Jobs, Locations.
 
 **On request:**
 
@@ -276,15 +299,15 @@ up front.
 
    If the user chooses the questionnaire, ask which features to include, in
    two messages. The core features are always included and are not listed.
-   List the common features with the entities each holds, say "We recommend
-   including all of these" and ask whether the user wants them all. The
-   reply is "all", "none" or the features the user wants. After the answer,
-   list the also available features the same way, without a recommendation,
-   and ask "Do you want any of these too?" The reply is "none", "all" or the
-   features the user wants. With one feature in a list, ask in the singular.
-   An included feature brings all its entities and enums. A feature that is
-   not included brings none of them. An entity that an included feature also
-   has is still built.
+   List the common features, each with what it does and the entities it
+   holds, say "We recommend including all of these" and ask whether the user
+   wants them all. The reply is "all", "none" or the features the user
+   wants. After the answer, list the also available features the same way,
+   without a recommendation, and ask "Do you want any of these too?" The
+   reply is "none", "all" or the features the user wants. With one feature
+   in a list, ask in the singular. An included feature brings all its
+   entities and enums. A feature that is not included brings none of them.
+   An entity that an included feature also has is still built.
 
    After the questionnaire or the common setup, do not ask a second scope
    question.
